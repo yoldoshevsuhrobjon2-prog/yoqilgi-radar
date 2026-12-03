@@ -28,7 +28,7 @@
       z-index: 10;
     }
     .glass-card {
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
       border: 1px solid rgba(148, 163, 184, 0.14);
       backdrop-filter: blur(12px);
     }
@@ -69,7 +69,7 @@
     <section class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p class="text-xs text-emerald-400 font-medium" id="region-summary">Toshkent — Chilonzor tumani • shaxobchalar</p>
+          <p class="text-xs text-emerald-400 font-medium" id="region-summary">Toshkent — Chilonzor tumani • 6 ta shaxobcha</p>
           <h1 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Hududingizdagi barcha zapravkalar va jonli navbat</h1>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -89,13 +89,8 @@
 
       <!-- Eng yaqin tavsiya va faol navbat kartasi -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2">
-        <div id="best-station-card" class="rounded-xl bg-slate-900/90 border border-emerald-500/30 p-4 flex flex-col justify-between gap-3">
-          <!-- JS orqali to'ldiriladi -->
-        </div>
-
-        <div id="virtual-queue-card" class="rounded-xl bg-slate-900/90 border border-slate-700/80 p-4 flex flex-col justify-between gap-3">
-          <!-- JS orqali to'ldiriladi -->
-        </div>
+        <div id="best-station-card" class="rounded-xl bg-slate-900/90 border border-emerald-500/30 p-4 flex flex-col justify-between gap-3"></div>
+        <div id="virtual-queue-card" class="rounded-xl bg-slate-900/90 border border-slate-700/80 p-4 flex flex-col justify-between gap-3"></div>
       </div>
     </section>
 
@@ -108,13 +103,13 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="setMapProvider('leaflet')" id="btn-leaflet" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold">Jonli Xarita</button>
+          <button type="button" onclick="centerMapOnRegion()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold">Jonli Xarita</button>
           <button type="button" onclick="openSelectedInYandex()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">Yandex Xarita</button>
           <button type="button" onclick="openSelectedInGoogle()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">Google Xarita</button>
         </div>
       </div>
 
-      <!-- Yoqilg'i turi filtrlari (dinamik hisoblagich bilan) -->
+      <!-- Yoqilg'i turi filtrlari -->
       <div class="flex flex-wrap items-center gap-2" id="fuel-filters">
         <button type="button" data-fuel="all" onclick="setFuelFilter('all')" class="fuel-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white">
           Barchasi (<span id="count-all">0</span>)
@@ -156,9 +151,7 @@
           <div id="map"></div>
         </div>
 
-        <div id="selected-station-panel" class="rounded-2xl bg-slate-900/95 border border-slate-700/80 p-4 flex flex-col justify-between gap-4">
-          <!-- Tanlangan stansiya va "Qani kettik" tugmasi shu yerda chiqadi -->
-        </div>
+        <div id="selected-station-panel" class="rounded-2xl bg-slate-900/95 border border-slate-700/80 p-4 flex flex-col justify-between gap-4"></div>
       </div>
 
       <!-- Shaxobchalar ro'yxati -->
@@ -218,41 +211,4 @@
         </div>
         <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-3">
           <p class="text-xs text-emerald-300">Taxminiy oylik sof daromad</p>
-          <p id="calc-profit" class="text-xl font-extrabold text-white mt-0.5">55 000 000 so‘m</p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="border-t border-slate-800/80 py-4 text-center text-xs text-slate-500">
-    Yoqilg‘iRadar • O‘zbekiston haydovchilari uchun aqlli yoqilg‘i va navbat radari
-  </footer>
-
-  <script>
-    const STORAGE_KEY = "yoqilgiradar_state_v1";
-
-    const REGIONS = [
-      { id: "chilonzor", name: "Toshkent — Chilonzor tumani", lat: 41.2856, lng: 69.2034 },
-      { id: "yunusobod", name: "Toshkent — Yunusobod tumani", lat: 41.3669, lng: 69.2863 },
-      { id: "sergeli", name: "Toshkent — Sergeli tumani", lat: 41.2254, lng: 69.2186 },
-      { id: "mirzo_ulugbek", name: "Toshkent — Mirzo Ulug‘bek", lat: 41.3412, lng: 69.3425 },
-      { id: "samarqand", name: "Samarqand shahri", lat: 39.6542, lng: 66.9597 },
-      { id: "fargona", name: "Farg‘ona shahri", lat: 40.3842, lng: 71.7843 },
-      { id: "andijon", name: "Andijon shahri", lat: 40.7821, lng: 72.3442 },
-      { id: "buxoro", name: "Buxoro shahri", lat: 39.7681, lng: 64.4556 },
-      { id: "namangan", name: "Namangan shahri", lat: 41.0011, lng: 71.6683 }
-    ];
-
-    const INITIAL_STATIONS = [
-      { id: 1, regionId: "chilonzor", name: "Chilonzor EcoMetan", address: "Bunyodkor shoh ko‘chasi, 42", type: "metan", fuels: ["Metan (CNG)"], lat: 41.2891, lng: 69.2065, status: "free", cars: 3, waitMin: 8, updatedAgo: "2 daq oldin" },
-      { id: 2, regionId: "chilonzor", name: "Chilonzor Metan Servis", address: "Lutfiy ko‘chasi, 18", type: "metan", fuels: ["Metan (CNG)"], lat: 41.2812, lng: 69.1948, status: "medium", cars: 9, waitMin: 26, updatedAgo: "5 daq oldin" },
-      { id: 3, regionId: "chilonzor", name: "Qatortol Propan Gaz", address: "Qatortol ko‘chasi, 11", type: "propan", fuels: ["Propan (LPG)"], lat: 41.2935, lng: 69.2142, status: "free", cars: 2, waitMin: 5, updatedAgo: "3 daq oldin" },
-      { id: 4, regionId: "chilonzor", name: "Bunyodkor Benzin & EV", address: "Bunyodkor ko‘chasi, 19A", type: "benzin", fuels: ["AI-92", "AI-95", "EV"], lat: 41.2788, lng: 69.2110, status: "free", cars: 1, waitMin: 3, updatedAgo: "1 daq oldin" },
-      { id: 5, regionId: "chilonzor", name: "Chilonzor FastEV Hub", address: "Muqimiy ko‘chasi, 64", type: "ev", fuels: ["CCS2", "GB/T"], lat: 41.2840, lng: 69.2225, status: "free", cars: 0, waitMin: 2, updatedAgo: "4 daq oldin" },
-      { id: 6, regionId: "chilonzor", name: "Olmazor Metan Terminal", address: "Kichik halqa yo‘li, 27", type: "metan", fuels: ["Metan (CNG)"], lat: 41.2962, lng: 69.1980, status: "busy", cars: 18, waitMin: 55, updatedAgo: "6 daq oldin" },
-      { id: 7, regionId: "yunusobod", name: "Yunusobod GazStansiya", address: "Ahmad Donish ko‘chasi, 15", type: "metan", fuels: ["Metan (CNG)"], lat: 41.3715, lng: 69.2910, status: "free", cars: 4, waitMin: 10, updatedAgo: "3 daq oldin" },
-      { id: 8, regionId: "yunusobod", name: "Amir Temur Propan", address: "Amir Temur shoh ko‘chasi, 108", type: "propan", fuels: ["Propan (LPG)"], lat: 41.3580, lng: 69.2820, status: "medium", cars: 7, waitMin: 20, updatedAgo: "7 daq oldin" },
-      { id: 9, regionId: "sergeli", name: "Sergeli Metan Markazi", address: "Yangihayot / Sergeli yo‘li, 5", type: "metan", fuels: ["Metan (CNG)"], lat: 41.2280, lng: 69.2150, status: "free", cars: 5, waitMin: 12, updatedAgo: "4 daq oldin" },
-      { id: 10, regionId: "mirzo_ulugbek", name: "Mirzo Ulug‘bek EV & Benzin", address: "Mustaqillik shoh ko‘chasi, 88", type: "ev", fuels: ["CCS2", "Type 2"], lat: 41.3435, lng: 69.3380, status: "free", cars: 1, waitMin: 4, updatedAgo: "2 daq oldin" },
-      { id: 11, regionId: "samarqand", name: "Registon Metan Servis", address:
+          <p id="

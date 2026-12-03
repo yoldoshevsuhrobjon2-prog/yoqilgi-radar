@@ -28,7 +28,7 @@
       z-index: 10;
     }
     .glass-card {
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
       border: 1px solid rgba(148, 163, 184, 0.14);
       backdrop-filter: blur(12px);
     }
@@ -48,12 +48,13 @@
             <span class="font-bold text-lg tracking-tight text-white">Yoqilg‘iRadar</span>
             <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold">LIVE</span>
           </div>
-          <p class="text-xs text-slate-400">Metan • Propan • Benzin • EV</p>
+          <p class="text-xs text-slate-400">Metan • Propan • Benzin • EV • Ovqatlanish</p>
         </div>
       </div>
 
       <nav class="flex items-center gap-2 text-sm">
         <a href="#map-section" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Xarita</a>
+        <a href="#food-section" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Ovqatlanish</a>
         <a href="#operator-section" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Operator</a>
         <a href="#startup-section" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Startap Reja</a>
         <div class="px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 font-semibold">
@@ -69,8 +70,8 @@
     <section class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p class="text-xs text-emerald-400 font-medium" id="region-summary">Toshkent — Chilonzor tumani • shaxobchalar</p>
-          <h1 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Hududingizdagi barcha zapravkalar va jonli navbat</h1>
+          <p class="text-xs text-emerald-400 font-medium" id="region-summary">Toshkent — Chilonzor tumani • 6 ta shaxobcha</p>
+          <h1 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Hududingizdagi barcha zapravkalar, jonli navbat va yonidagi ovqatlanish</h1>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" onclick="detectUserGPS()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium flex items-center gap-2 transition">
@@ -89,13 +90,8 @@
 
       <!-- Eng yaqin tavsiya va faol navbat kartasi -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2">
-        <div id="best-station-card" class="rounded-xl bg-slate-900/90 border border-emerald-500/30 p-4 flex flex-col justify-between gap-3">
-          <!-- JS orqali to'ldiriladi -->
-        </div>
-
-        <div id="virtual-queue-card" class="rounded-xl bg-slate-900/90 border border-slate-700/80 p-4 flex flex-col justify-between gap-3">
-          <!-- JS orqali to'ldiriladi -->
-        </div>
+        <div id="best-station-card" class="rounded-xl bg-slate-900/90 border border-emerald-500/30 p-4 flex flex-col justify-between gap-3"></div>
+        <div id="virtual-queue-card" class="rounded-xl bg-slate-900/90 border border-slate-700/80 p-4 flex flex-col justify-between gap-3"></div>
       </div>
     </section>
 
@@ -104,17 +100,17 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-lg sm:text-xl font-bold text-white" id="map-heading">Tuman Xaritasi</h2>
-          <p class="text-xs text-slate-400">Zapravka markeriga yoki kartochkasiga bosing — «Qani kettik» tugmasi chiqadi</p>
+          <p class="text-xs text-slate-400">Zapravka markeriga yoki kartochkasiga bosing — «Qani kettik» va yaqin ovqatlanish nuqtalari chiqadi</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="setMapProvider('leaflet')" id="btn-leaflet" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold">Jonli Xarita</button>
+          <button type="button" onclick="centerMapOnRegion()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold">Jonli Xarita</button>
           <button type="button" onclick="openSelectedInYandex()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">Yandex Xarita</button>
           <button type="button" onclick="openSelectedInGoogle()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">Google Xarita</button>
         </div>
       </div>
 
-      <!-- Yoqilg'i turi filtrlari (dinamik hisoblagich bilan) -->
+      <!-- Yoqilg'i turi filtrlari -->
       <div class="flex flex-wrap items-center gap-2" id="fuel-filters">
         <button type="button" data-fuel="all" onclick="setFuelFilter('all')" class="fuel-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white">
           Barchasi (<span id="count-all">0</span>)
@@ -150,19 +146,37 @@
         </select>
       </div>
 
-      <!-- Xarita + Tanlangan zapravka "Qani kettik" paneli -->
+      <!-- Xarita + Tanlangan zapravka "Qani kettik" va yaqin ovqatlanish paneli -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div class="lg:col-span-2">
           <div id="map"></div>
         </div>
 
-        <div id="selected-station-panel" class="rounded-2xl bg-slate-900/95 border border-slate-700/80 p-4 flex flex-col justify-between gap-4">
-          <!-- Tanlangan stansiya va "Qani kettik" tugmasi shu yerda chiqadi -->
-        </div>
+        <div id="selected-station-panel" class="rounded-2xl bg-slate-900/95 border border-slate-700/80 p-4 flex flex-col justify-between gap-4"></div>
       </div>
 
       <!-- Shaxobchalar ro'yxati -->
       <div id="stations-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pt-2"></div>
+    </section>
+
+    <!-- Zapravka yonidagi somsaxona, choyxona, fastfud bo'limi -->
+    <section id="food-section" class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-xs text-amber-400 font-semibold">Navbat Kutayotgan Haydovchilar Uchun</p>
+          <h2 class="text-lg sm:text-xl font-bold text-white" id="food-heading">Tanlangan zapravka yonidagi ovqatlanish nuqtalari</h2>
+          <p class="text-xs text-slate-400">Qaysi tomonda joylashgani va zapravkadan necha metr yurish kerakligi aniq ko‘rsatiladi</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="food-filters">
+          <button type="button" data-food="all" onclick="setFoodFilter('all')" class="food-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-600 text-white">Barchasi</button>
+          <button type="button" data-food="somsaxona" onclick="setFoodFilter('somsaxona')" class="food-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700">🥟 Somsaxona</button>
+          <button type="button" data-food="choyxona" onclick="setFoodFilter('choyxona')" class="food-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700">🍵 Choyxona</button>
+          <button type="button" data-food="fastfud" onclick="setFoodFilter('fastfud')" class="food-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700">🍔 Fastfud</button>
+        </div>
+      </div>
+
+      <div id="nearby-food-list" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
     </section>
 
     <!-- Operator paneli -->
@@ -226,11 +240,11 @@
   </main>
 
   <footer class="border-t border-slate-800/80 py-4 text-center text-xs text-slate-500">
-    Yoqilg‘iRadar • O‘zbekiston haydovchilari uchun aqlli yoqilg‘i va navbat radari
+    Yoqilg‘iRadar • O‘zbekiston haydovchilari uchun aqlli yoqilg‘i, navbat va yo‘l-yo‘lakay ovqatlanish radari
   </footer>
 
   <script>
-    const STORAGE_KEY = "yoqilgiradar_state_v1";
+    const STORAGE_KEY = "yoqilgiradar_state_v3";
 
     const REGIONS = [
       { id: "chilonzor", name: "Toshkent — Chilonzor tumani", lat: 41.2856, lng: 69.2034 },
@@ -245,50 +259,171 @@
     ];
 
     const INITIAL_STATIONS = [
-      { id: 1, regionId: "chilonzor", name: "Chilonzor EcoMetan", address: "Bunyodkor shoh ko‘chasi, 42", type: "metan", fuels: ["Metan (CNG)"], lat: 41.2891, lng: 69.2065, status: "free", cars: 3, waitMin: 8, updatedAgo: "2 daq oldin" },
-      { id: 2, regionId: "chilonzor", name: "Chilonzor Metan Servis", address: "Lutfiy ko‘chasi, 18", type: "metan", fuels: ["Metan (CNG)"], lat: 41.2812, lng: 69.1948, status: "medium", cars: 9, waitMin: 26, updatedAgo: "5 daq oldin" },
-      { id: 3, regionId: "chilonzor", name: "Qatortol Propan Gaz", address: "Qatortol ko‘chasi, 11", type: "propan", fuels: ["Propan (LPG)"], lat: 41.2935, lng: 69.2142, status: "free", cars: 2, waitMin: 5, updatedAgo: "3 daq oldin" },
-      { id: 4, regionId: "chilonzor", name: "Bunyodkor Benzin & EV", address: "Bunyodkor ko‘chasi, 19A", type: "benzin", fuels: ["AI-92", "AI-95", "EV"], lat: 41.2788, lng: 69.2110, status: "free", cars: 1, waitMin: 3, updatedAgo: "1 daq oldin" },
-      { id: 5, regionId: "chilonzor", name: "Chilonzor FastEV Hub", address: "Muqimiy ko‘chasi, 64", type: "ev", fuels: ["CCS2", "GB/T"], lat: 41.2840, lng: 69.2225, status: "free", cars: 0, waitMin: 2, updatedAgo: "4 daq oldin" },
-      { id: 6, regionId: "chilonzor", name: "Olmazor Metan Terminal", address: "Kichik halqa yo‘li, 27", type: "metan", fuels: ["Metan (CNG)"], lat: 41.2962, lng: 69.1980, status: "busy", cars: 18, waitMin: 55, updatedAgo: "6 daq oldin" },
-      { id: 7, regionId: "yunusobod", name: "Yunusobod GazStansiya", address: "Ahmad Donish ko‘chasi, 15", type: "metan", fuels: ["Metan (CNG)"], lat: 41.3715, lng: 69.2910, status: "free", cars: 4, waitMin: 10, updatedAgo: "3 daq oldin" },
-      { id: 8, regionId: "yunusobod", name: "Amir Temur Propan", address: "Amir Temur shoh ko‘chasi, 108", type: "propan", fuels: ["Propan (LPG)"], lat: 41.3580, lng: 69.2820, status: "medium", cars: 7, waitMin: 20, updatedAgo: "7 daq oldin" },
-      { id: 9, regionId: "sergeli", name: "Sergeli Metan Markazi", address: "Yangihayot / Sergeli yo‘li, 5", type: "metan", fuels: ["Metan (CNG)"], lat: 41.2280, lng: 69.2150, status: "free", cars: 5, waitMin: 12, updatedAgo: "4 daq oldin" },
-      { id: 10, regionId: "mirzo_ulugbek", name: "Mirzo Ulug‘bek EV & Benzin", address: "Mustaqillik shoh ko‘chasi, 88", type: "ev", fuels: ["CCS2", "Type 2"], lat: 41.3435, lng: 69.3380, status: "free", cars: 1, waitMin: 4, updatedAgo: "2 daq oldin" },
-      { id: 11, regionId: "samarqand", name: "Registon Metan Servis", address: "Rudakiy ko‘chasi, 40", type: "metan", fuels: ["Metan (CNG)"], lat: 39.6580, lng: 66.9620, status: "free", cars: 4, waitMin: 9, updatedAgo: "5 daq oldin" },
-      { id: 12, regionId: "fargona", name: "Farg‘ona Vodiy Gaz", address: "Farg‘ona ko‘chasi, 22", type: "propan", fuels: ["Propan (LPG)"], lat: 40.3860, lng: 71.7890, status: "free", cars: 3, waitMin: 7, updatedAgo: "3 daq oldin" },
-      { id: 13, regionId: "andijon", name: "Andijon Metan Nuqta", address: "Bobur shoh ko‘chasi, 31", type: "metan", fuels: ["Metan (CNG)"], lat: 40.7850, lng: 72.3410, status: "medium", cars: 8, waitMin: 24, updatedAgo: "6 daq oldin" },
-      { id: 14, regionId: "buxoro", name: "Buxoro Benzin & Metan", address: "Ibrohim Mo‘minov ko‘chasi, 12", type: "benzin", fuels: ["AI-92", "AI-95"], lat: 39.7710, lng: 64.4510, status: "free", cars: 2, waitMin: 5, updatedAgo: "2 daq oldin" },
-      { id: 15, regionId: "namangan", name: "Namangan Markaziy Gaz", address: "Navoiy ko‘chasi, 50", type: "metan", fuels: ["Metan (CNG)"], lat: 41.0040, lng: 71.6710, status: "free", cars: 4, waitMin: 11, updatedAgo: "4 daq oldin" }
+      {
+        id: "1", regionId: "chilonzor", name: "Chilonzor EcoMetan", address: "Bunyodkor shoh ko‘chasi, 42",
+        type: "metan", fuels: ["Metan (CNG)"], lat: 41.2891, lng: 69.2065, status: "free", cars: 3, waitMin: 8, updatedAgo: "2 daq oldin",
+        nearbyFood: [
+          { name: "Qovurma Somsa", category: "somsaxona", label: "Somsaxona", lat: 41.2894, lng: 69.2080, note: "Issiq go‘shtli somsa, choy bor" },
+          { name: "Chilonzor Choyxonasi", category: "choyxona", label: "Choyxona", lat: 41.2882, lng: 69.2051, note: "Ko‘k choy, lag‘mon va sho‘rva" },
+          { name: "HotBurger Nuqta", category: "fastfud", label: "Fastfud", lat: 41.2903, lng: 69.2072, note: "Tez lavash va burger" }
+        ]
+      },
+      {
+        id: "2", regionId: "chilonzor", name: "Chilonzor Metan Servis", address: "Lutfiy ko‘chasi, 18",
+        type: "metan", fuels: ["Metan (CNG)"], lat: 41.2812, lng: 69.1948, status: "medium", cars: 9, waitMin: 26, updatedAgo: "5 daq oldin",
+        nearbyFood: [
+          { name: "Lutfiy Tandir Somsa", category: "somsaxona", label: "Somsaxona", lat: 41.2816, lng: 69.1961, note: "Tandir somsa, 15 daqiqada tayyor" },
+          { name: "Oqtepa Choyxona", category: "choyxona", label: "Choyxona", lat: 41.2804, lng: 69.1935, note: "Sokin o‘tirish va choy" },
+          { name: "Street Lavash", category: "fastfud", label: "Fastfud", lat: 41.2821, lng: 69.1955, note: "Tezkor tamaddi" }
+        ]
+      },
+      {
+        id: "3", regionId: "chilonzor", name: "Qatortol Propan Gaz", address: "Qatortol ko‘chasi, 11",
+        type: "propan", fuels: ["Propan (LPG)"], lat: 41.2935, lng: 69.2142, status: "free", cars: 2, waitMin: 5, updatedAgo: "3 daq oldin",
+        nearbyFood: [
+          { name: "Qatortol Somsa", category: "somsaxona", label: "Somsaxona", lat: 41.2939, lng: 69.2156, note: "Katta qovoq va go‘sht somsa" },
+          { name: "Bog‘iston Choyxona", category: "choyxona", label: "Choyxona", lat: 41.2928, lng: 69.2128, note: "Choy va qozon kabob" }
+        ]
+      },
+      {
+        id: "4", regionId: "chilonzor", name: "Bunyodkor Benzin & EV", address: "Bunyodkor ko‘chasi, 19A",
+        type: "benzin", fuels: ["AI-92", "AI-95", "EV"], lat: 41.2788, lng: 69.2110, status: "free", cars: 1, waitMin: 3, updatedAgo: "1 daq oldin",
+        nearbyFood: [
+          { name: "Bunyodkor Fastfud", category: "fastfud", label: "Fastfud", lat: 41.2793, lng: 69.2122, note: "Kofe va tez ovqat" },
+          { name: "Do‘stlik Choyxonasi", category: "choyxona", label: "Choyxona", lat: 41.2780, lng: 69.2096, note: "Issiq choy va palov" }
+        ]
+      },
+      {
+        id: "5", regionId: "chilonzor", name: "Chilonzor FastEV Hub", address: "Muqimiy ko‘chasi, 64",
+        type: "ev", fuels: ["CCS2", "GB/T"], lat: 41.2840, lng: 69.2225, status: "free", cars: 0, waitMin: 2, updatedAgo: "4 daq oldin",
+        nearbyFood: [
+          { name: "EV Lounge Fastfud", category: "fastfud", label: "Fastfud", lat: 41.2845, lng: 69.2238, note: "Zaryad kutish vaqtida qulay kofe-burger" },
+          { name: "Muqimiy Somsa", category: "somsaxona", label: "Somsaxona", lat: 41.2833, lng: 69.2212, note: "Yangi pishgan somsa" }
+        ]
+      },
+      {
+        id: "6", regionId: "chilonzor", name: "Olmazor Metan Terminal", address: "Kichik halqa yo‘li, 27",
+        type: "metan", fuels: ["Metan (CNG)"], lat: 41.2962, lng: 69.1980, status: "busy", cars: 18, waitMin: 55, updatedAgo: "6 daq oldin",
+        nearbyFood: [
+          { name: "Halqa Choyxonasi", category: "choyxona", label: "Choyxona", lat: 41.2970, lng: 69.1995, note: "Uzoq navbat uchun choy va ovqat" },
+          { name: "Olmazor Somsa", category: "somsaxona", label: "Somsaxona", lat: 41.2955, lng: 69.1966, note: "Somsa va choy" },
+          { name: "Express Burger", category: "fastfud", label: "Fastfud", lat: 41.2968, lng: 69.1969, note: "Tez tamaddi" }
+        ]
+      },
+      {
+        id: "7", regionId: "yunusobod", name: "Yunusobod GazStansiya", address: "Ahmad Donish ko‘chasi, 15",
+        type: "metan", fuels: ["Metan (CNG)"], lat: 41.3715, lng: 69.2910, status: "free", cars: 4, waitMin: 10, updatedAgo: "3 daq oldin",
+        nearbyFood: [
+          { name: "Donish Somsaxonasi", category: "somsaxona", label: "Somsaxona", lat: 41.3721, lng: 69.2924, note: "Issiq somsa va choy" },
+          { name: "Yunusobod Choyxona", category: "choyxona", label: "Choyxona", lat: 41.3708, lng: 69.2896, note: "Milliy taomlar va choy" }
+        ]
+      },
+      {
+        id: "8", regionId: "yunusobod", name: "Amir Temur Propan", address: "Amir Temur shoh ko‘chasi, 108",
+        type: "propan", fuels: ["Propan (LPG)"], lat: 41.3580, lng: 69.2820, status: "medium", cars: 7, waitMin: 20, updatedAgo: "7 daq oldin",
+        nearbyFood: [
+          { name: "Temur Fastfud", category: "fastfud", label: "Fastfud", lat: 41.3586, lng: 69.2833, note: "Tez burger va lavash" },
+          { name: "Shoh Choyxona", category: "choyxona", label: "Choyxona", lat: 41.3573, lng: 69.2807, note: "Choy va kabob" }
+        ]
+      },
+      {
+        id: "9", regionId: "sergeli", name: "Sergeli Metan Markazi", address: "Yangihayot / Sergeli yo‘li, 5",
+        type: "metan", fuels: ["Metan (CNG)"], lat: 41.2280, lng: 69.2150, status: "free", cars: 5, waitMin: 12, updatedAgo: "4 daq oldin",
+        nearbyFood: [
+          { name: "Sergeli Somsa", category: "somsaxona", label: "Somsaxona", lat: 41.2286, lng: 69.2164, note: "Tandir somsa" },
+          { name: "Yo‘lchi Choyxonasi", category: "choyxona", label: "Choyxona", lat: 41.2273, lng: 69.2136, note: "Choy va tushlik taomlari" }
+        ]
+      },
+      {
+        id: "10", regionId: "mirzo_ulugbek", name: "Mirzo Ulug‘bek EV & Benzin", address: "Mustaqillik shoh ko‘chasi, 88",
+        type: "ev", fuels: ["CCS2", "Type 2"], lat: 41.3435, lng: 69.3380, status: "free", cars: 1, waitMin: 4, updatedAgo: "2 daq oldin",
+        nearbyFood: [
+          { name: "Ulug‘bek Kofe & Fastfud", category: "fastfud", label: "Fastfud", lat: 41.3440, lng: 69.3393, note: "Kofe va yengil ovqat" },
+          { name: "Bog‘ Choyxonasi", category: "choyxona", label: "Choyxona", lat: 41.3428, lng: 69.3366, note: "Choy va milliy taom" }
+        ]
+      },
+      {
+        id: "11", regionId: "samarqand", name: "Registon Metan Servis", address: "Rudakiy ko‘chasi, 40",
+        type: "metan", fuels: ["Metan (CNG)"], lat: 39.6580, lng: 66.9620, status: "free", cars: 4, waitMin: 9, updatedAgo: "5 daq oldin",
+        nearbyFood: [
+          { name: "Samarqand Somsa", category: "somsaxona", label: "Somsaxona", lat: 39.6586, lng: 66.9634, note: "Samarqand somsa va choy" },
+          { name: "Registon Choyxonasi", category: "choyxona", label: "Choyxona", lat: 39.6573, lng: 66.9606, note: "Choy va ovqat" }
+        ]
+      },
+      {
+        id: "12", regionId: "fargona", name: "Farg‘ona Vodiy Gaz", address: "Farg‘ona ko‘chasi, 22",
+        type: "propan", fuels: ["Propan (LPG)"], lat: 40.3860, lng: 71.7890, status: "free", cars: 3, waitMin: 7, updatedAgo: "3 daq oldin",
+        nearbyFood: [
+          { name: "Vodiy Choyxonasi", category: "choyxona", label: "Choyxona", lat: 40.3866, lng: 71.7904, note: "Choy va do‘lma/osh" },
+          { name: "Farg‘ona Somsa", category: "somsaxona", label: "Somsaxona", lat: 40.3853, lng: 71.7876, note: "Issiq somsa" }
+        ]
+      },
+      {
+        id: "13", regionId: "andijon", name: "Andijon Metan Nuqta", address: "Bobur shoh ko‘chasi, 31",
+        type: "metan", fuels: ["Metan (CNG)"], lat: 40.7850, lng: 72.3410, status: "medium", cars: 8, waitMin: 24, updatedAgo: "6 daq oldin",
+        nearbyFood: [
+          { name: "Bobur Somsaxonasi", category: "somsaxona", label: "Somsaxona", lat: 40.7856, lng: 72.3424, note: "Somsa va choy" },
+          { name: "Andijon Choyxona", category: "choyxona", label: "Choyxona", lat: 40.7843, lng: 72.3396, note: "Choy va ovqatlanish" }
+        ]
+      },
+      {
+        id: "14", regionId: "buxoro", name: "Buxoro Benzin & Metan", address: "Ibrohim Mo‘minov ko‘chasi, 12",
+        type: "benzin", fuels: ["AI-92", "AI-95"], lat: 39.7710, lng: 64.4510, status: "free", cars: 2, waitMin: 5, updatedAgo: "2 daq oldin",
+        nearbyFood: [
+          { name: "Buxoro Somsa & Choy", category: "somsaxona", label: "Somsaxona", lat: 39.7716, lng: 64.4524, note: "Issiq somsa va choy" },
+          { name: "Ark Fastfud", category: "fastfud", label: "Fastfud", lat: 39.7703, lng: 64.4496, note: "Tezkor ovqat" }
+        ]
+      },
+      {
+        id: "15", regionId: "namangan", name: "Namangan Markaziy Gaz", address: "Navoiy ko‘chasi, 50",
+        type: "metan", fuels: ["Metan (CNG)"], lat: 41.0040, lng: 71.6710, status: "free", cars: 4, waitMin: 11, updatedAgo: "4 daq oldin",
+        nearbyFood: [
+          { name: "Navoiy Choyxonasi", category: "choyxona", label: "Choyxona", lat: 41.0046, lng: 71.6724, note: "Choy va milliy taomlar" },
+          { name: "Namangan Somsa", category: "somsaxona", label: "Somsaxona", lat: 41.0033, lng: 71.6696, note: "Issiq somsa" }
+        ]
+      }
     ];
 
-    function loadSavedState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            currentRegionId: parsed.currentRegionId || "chilonzor",
-            fuelFilter: parsed.fuelFilter || "all",
-            stations: Array.isArray(parsed.stations) && parsed.stations.length ? parsed.stations : INITIAL_STATIONS,
-            selectedStationId: parsed.selectedStationId || null,
-            virtualQueue: parsed.virtualQueue || null,
-            points: typeof parsed.points === "number" ? parsed.points : 40,
-            userLocation: parsed.userLocation || null
-          };
-        }
-      } catch (e) {
-        console.warn("localStorage o‘qishda xato:", e);
-      }
+    function getDefaultState() {
       return {
         currentRegionId: "chilonzor",
         fuelFilter: "all",
-        stations: INITIAL_STATIONS,
-        selectedStationId: INITIAL_STATIONS[0].id,
+        foodFilter: "all",
+        stations: INITIAL_STATIONS.map((s) => ({ ...s })),
+        selectedStationId: "1",
         virtualQueue: null,
         points: 40,
         userLocation: null
       };
+    }
+
+    function loadSavedState() {
+      const fallback = getDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        const validStations =
+          Array.isArray(parsed.stations) && parsed.stations.length > 0
+            ? parsed.stations.filter((s) => s && s.regionId && !Number.isNaN(Number(s.lat)))
+            : fallback.stations;
+
+        return {
+          currentRegionId: REGIONS.some((r) => r.id === parsed.currentRegionId) ? parsed.currentRegionId : "chilonzor",
+          fuelFilter: ["all", "metan", "propan", "benzin", "ev"].includes(parsed.fuelFilter) ? parsed.fuelFilter : "all",
+          foodFilter: ["all", "somsaxona", "choyxona", "fastfud"].includes(parsed.foodFilter) ? parsed.foodFilter : "all",
+          stations: validStations.length > 0 ? validStations : fallback.stations,
+          selectedStationId: parsed.selectedStationId ? String(parsed.selectedStationId) : "1",
+          virtualQueue: parsed.virtualQueue || null,
+          points: typeof parsed.points === "number" && !Number.isNaN(parsed.points) ? parsed.points : 40,
+          userLocation:
+            parsed.userLocation && typeof parsed.userLocation.lat === "number" && typeof parsed.userLocation.lng === "number"
+              ? parsed.userLocation
+              : null
+        };
+      } catch (e) {
+        return fallback;
+      }
     }
 
     let state = loadSavedState();
@@ -300,28 +435,65 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           currentRegionId: state.currentRegionId,
           fuelFilter: state.fuelFilter,
+          foodFilter: state.foodFilter,
           stations: state.stations,
           selectedStationId: state.selectedStationId,
           virtualQueue: state.virtualQueue,
           points: state.points,
           userLocation: state.userLocation
         }));
-      } catch (e) {
-        console.warn("localStorage saqlashda xato:", e);
-      }
+      } catch (e) {}
     }
 
     function haversineKm(lat1, lng1, lat2, lng2) {
       const R = 6371;
-      const dLat = ((lat2 - lat1) * Math.PI) / 180;
-      const dLng = ((lng2 - lng1) * Math.PI) / 180;
+      const dLat = ((Number(lat2) - Number(lat1)) * Math.PI) / 180;
+      const dLng = ((Number(lng2) - Number(lng1)) * Math.PI) / 180;
       const a =
         Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-        Math.cos((lat1 * Math.PI) / 180) *
-          Math.cos((lat2 * Math.PI) / 180) *
+        Math.cos((Number(lat1) * Math.PI) / 180) *
+          Math.cos((Number(lat2) * Math.PI) / 180) *
           Math.sin(dLng / 2) *
           Math.sin(dLng / 2);
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function distanceMeters(lat1, lng1, lat2, lng2) {
+      const meters = Math.round(haversineKm(lat1, lng1, lat2, lng2) * 1000);
+      return Math.max(25, meters);
+    }
+
+    function getRelativeSide(fromLat, fromLng, toLat, toLng) {
+      const dLat = Number(toLat) - Number(fromLat);
+      const dLng = Number(toLng) - Number(fromLng);
+      if (Math.abs(dLng) >= Math.abs(dLat)) {
+        return dLng >= 0
+          ? { text: "O‘ng tomonda", arrow: "➡️" }
+          : { text: "Chap tomonda", arrow: "⬅️" };
+      }
+      return dLat >= 0
+        ? { text: "Oldinda", arrow: "⬆️" }
+        : { text: "Orqada", arrow: "⬇️" };
+    }
+
+    function getStationFoodItems(station) {
+      if (!station) return [];
+      const baseList =
+        Array.isArray(station.nearbyFood) && station.nearbyFood.length > 0
+          ? station.nearbyFood
+          : [
+              { name: "Yo‘l Somsaxonasi", category: "somsaxona", label: "Somsaxona", lat: Number(station.lat) + 0.0008, lng: Number(station.lng) + 0.0011, note: "Issiq somsa va choy" },
+              { name: "Yo‘l Choyxonasi", category: "choyxona", label: "Choyxona", lat: Number(station.lat) - 0.0007, lng: Number(station.lng) - 0.0010, note: "Choy va ovqatlanish" }
+            ];
+
+      return baseList.map((item) => {
+        const fLat = Number(item.lat) || Number(station.lat) + 0.0007;
+        const fLng = Number(item.lng) || Number(station.lng) + 0.0009;
+        const meters = distanceMeters(station.lat, station.lng, fLat, fLng);
+        const side = getRelativeSide(station.lat, station.lng, fLat, fLng);
+        const walkMin = Math.max(1, Math.round(meters / 80));
+        return { ...item, lat: fLat, lng: fLng, meters, side, walkMin };
+      });
     }
 
     function getCurrentRegion() {
@@ -329,13 +501,17 @@
     }
 
     function getOriginCoords() {
-      if (state.userLocation) return state.userLocation;
+      if (state.userLocation && typeof state.userLocation.lat === "number" && typeof state.userLocation.lng === "number") {
+        return state.userLocation;
+      }
       const reg = getCurrentRegion();
       return { lat: reg.lat, lng: reg.lng };
     }
 
     function getRegionStations() {
-      return state.stations.filter((s) => s.regionId === state.currentRegionId);
+      const list = state.stations.filter((s) => s.regionId === state.currentRegionId);
+      if (list.length > 0) return list;
+      return INITIAL_STATIONS.filter((s) => s.regionId === state.currentRegionId);
     }
 
     function getFilteredStations() {
@@ -351,10 +527,12 @@
       });
 
       list = list.map((s) => {
+        const carsNum = Number(s.cars) || 0;
+        const waitNum = Number(s.waitMin) || 0;
         const distKm = haversineKm(origin.lat, origin.lng, s.lat, s.lng);
         const driveMin = Math.max(1, Math.round((distKm / 35) * 60));
-        const totalMin = driveMin + (s.waitMin || 0);
-        return { ...s, distKm: Number(distKm.toFixed(1)), driveMin, totalMin };
+        const totalMin = driveMin + waitNum;
+        return { ...s, cars: carsNum, waitMin: waitNum, distKm: Number(distKm.toFixed(1)), driveMin, totalMin };
       });
 
       if (sortBy === "nearest") {
@@ -370,58 +548,73 @@
 
     function getSelectedStation() {
       const filtered = getFilteredStations();
+      const regStations = getRegionStations();
       return (
         state.stations.find((s) => String(s.id) === String(state.selectedStationId)) ||
         filtered[0] ||
-        getRegionStations()[0] ||
-        null
+        regStations[0] ||
+        INITIAL_STATIONS[0]
       );
     }
 
     function selectStation(id, focusMap = false) {
-      state.selectedStationId = id;
+      state.selectedStationId = String(id);
       saveState();
       renderAll();
       const st = state.stations.find((item) => String(item.id) === String(id));
       if (st && mapInstance && focusMap) {
-        mapInstance.setView([st.lat, st.lng], 14);
+        try {
+          mapInstance.setView([Number(st.lat), Number(st.lng)], 14);
+        } catch (e) {}
       }
     }
 
-    // "Qani kettik" funksiyasi — Google Maps yoki Yandex Maps'da ochadi
     function qaniKettik(stationId, provider = "google") {
       let st = null;
-
-      if (stationId !== undefined && stationId !== null && stationId !== "") {
+      if (stationId !== undefined && stationId !== null && String(stationId) !== "") {
         st = state.stations.find((s) => String(s.id) === String(stationId));
       }
-
       if (!st) {
         st = getSelectedStation();
       }
 
-      if (!st || typeof st.lat !== "number" || typeof st.lng !== "number") {
-        const reg = getCurrentRegion();
-        const fallbackUrl =
-          provider === "yandex"
-            ? `https://yandex.com/maps/?pt=${reg.lng},${reg.lat}&z=14&l=map`
-            : `https://www.google.com/maps/search/?api=1&query=${reg.lat},${reg.lng}`;
-        window.open(fallbackUrl, "_blank", "noopener,noreferrer");
+      const lat = Number(st?.lat);
+      const lng = Number(st?.lng);
+      const reg = getCurrentRegion();
+
+      const targetLat = !Number.isNaN(lat) && lat !== 0 ? lat : reg.lat;
+      const targetLng = !Number.isNaN(lng) && lng !== 0 ? lng : reg.lng;
+
+      const origin = state.userLocation;
+      const hasOrigin = origin && typeof origin.lat === "number" && typeof origin.lng === "number";
+
+      let url = "";
+      if (provider === "yandex") {
+        url = hasOrigin
+          ? `https://yandex.com/maps/?rtext=${origin.lat},${origin.lng}~${targetLat},${targetLng}&rtt=auto`
+          : `https://yandex.com/maps/?pt=${targetLng},${targetLat}&z=16&l=map`;
+      } else {
+        url = hasOrigin
+          ? `https://www.google.com/maps/dir/?api=1&origin=${origin.lat},${origin.lng}&destination=${targetLat},${targetLng}&travelmode=driving`
+          : `https://www.google.com/maps/search/?api=1&query=${targetLat},${targetLng}`;
+      }
+
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function openFoodInMap(stationId, foodIndex, provider = "google") {
+      const st = state.stations.find((s) => String(s.id) === String(stationId)) || getSelectedStation();
+      const items = getStationFoodItems(st);
+      const food = items[foodIndex];
+      if (!food) {
+        qaniKettik(stationId, provider);
         return;
       }
 
-      const origin = state.userLocation;
-      let url = "";
-
-      if (provider === "yandex") {
-        url = origin
-          ? `https://yandex.com/maps/?rtext=${origin.lat},${origin.lng}~${st.lat},${st.lng}&rtt=auto`
-          : `https://yandex.com/maps/?pt=${st.lng},${st.lat}&z=16&l=map`;
-      } else {
-        url = origin
-          ? `https://www.google.com/maps/dir/?api=1&origin=${origin.lat},${origin.lng}&destination=${st.lat},${st.lng}&travelmode=driving`
-          : `https://www.google.com/maps/search/?api=1&query=${st.lat},${st.lng}`;
-      }
+      const url =
+        provider === "yandex"
+          ? `https://yandex.com/maps/?rtext=${st.lat},${st.lng}~${food.lat},${food.lng}&rtt=pd`
+          : `https://www.google.com/maps/dir/?api=1&origin=${st.lat},${st.lng}&destination=${food.lat},${food.lng}&travelmode=walking`;
 
       window.open(url, "_blank", "noopener,noreferrer");
     }
@@ -434,10 +627,12 @@
       qaniKettik(null, "yandex");
     }
 
-    function setMapProvider() {
+    function centerMapOnRegion() {
+      const reg = getCurrentRegion();
       if (mapInstance) {
-        const reg = getCurrentRegion();
-        mapInstance.setView([reg.lat, reg.lng], 13);
+        try {
+          mapInstance.setView([reg.lat, reg.lng], 13);
+        } catch (e) {}
       }
     }
 
@@ -453,15 +648,24 @@
       renderAll();
     }
 
+    function setFoodFilter(food) {
+      state.foodFilter = food;
+      saveState();
+      document.querySelectorAll(".food-btn").forEach((btn) => {
+        const active = btn.dataset.food === food;
+        btn.className = active
+          ? "food-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-600 text-white"
+          : "food-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700";
+      });
+      renderNearbyFood();
+    }
+
     function setRegion(regionId) {
       state.currentRegionId = regionId;
-      const firstInRegion = state.stations.find((s) => s.regionId === regionId);
-      state.selectedStationId = firstInRegion ? firstInRegion.id : null;
+      const regStations = getRegionStations();
+      state.selectedStationId = regStations[0] ? String(regStations[0].id) : null;
       saveState();
-      const reg = getCurrentRegion();
-      if (mapInstance) {
-        mapInstance.setView([reg.lat, reg.lng], 13);
-      }
+      centerMapOnRegion();
       renderAll();
     }
 
@@ -477,7 +681,9 @@
           saveState();
           renderAll();
           if (mapInstance) {
-            mapInstance.setView([pos.coords.latitude, pos.coords.longitude], 13);
+            try {
+              mapInstance.setView([pos.coords.latitude, pos.coords.longitude], 13);
+            } catch (e) {}
           }
           alert("GPS lokatsiyangiz aniqlandi (+5 ball)!");
         },
@@ -490,15 +696,16 @@
     function takeQueue(stationId) {
       const st = state.stations.find((s) => String(s.id) === String(stationId));
       if (!st) return;
+      const carsAhead = Number(st.cars) || 0;
       const now = new Date();
-      const eta = new Date(now.getTime() + ((st.cars + 1) * 3 + 5) * 60000);
+      const eta = new Date(now.getTime() + ((carsAhead + 1) * 3 + 5) * 60000);
       const etaStr = `${String(eta.getHours()).padStart(2, "0")}:${String(eta.getMinutes()).padStart(2, "0")}`;
 
       state.virtualQueue = {
         ticket: `M-${Math.floor(10 + Math.random() * 89)}`,
-        stationId: st.id,
+        stationId: String(st.id),
         stationName: st.name,
-        carsAhead: st.cars,
+        carsAhead,
         eta: etaStr
       };
       state.points += 5;
@@ -527,7 +734,7 @@
     function operatorUpdate(newStatus) {
       const selectEl = document.getElementById("op-station-select");
       const carsEl = document.getElementById("op-cars-input");
-      const id = Number(selectEl?.value);
+      const id = selectEl?.value;
       const cars = Math.max(0, Number(carsEl?.value || 0));
       const st = state.stations.find((s) => String(s.id) === String(id));
       if (!st) return;
@@ -541,7 +748,6 @@
       renderAll();
     }
 
-    // Overpass API funksiyasi
     async function loadOverpassForCurrentRegion() {
       const reg = getCurrentRegion();
       const radiusMeters = 8000;
@@ -567,9 +773,9 @@
         const imported = elements
           .map((el, idx) => {
             const tags = el.tags || {};
-            const sLat = el.lat ?? el.center?.lat;
-            const sLng = el.lon ?? el.center?.lon;
-            if (typeof sLat !== "number" || typeof sLng !== "number") return null;
+            const sLat = Number(el.lat ?? el.center?.lat);
+            const sLng = Number(el.lon ?? el.center?.lon);
+            if (Number.isNaN(sLat) || Number.isNaN(sLng)) return null;
 
             const nameLower = (tags.name || "").toLowerCase();
             let type = "benzin";
@@ -598,7 +804,11 @@
               status: "free",
               cars: 2,
               waitMin: 6,
-              updatedAgo: "OSM’dan yuklandi"
+              updatedAgo: "OSM’dan yuklandi",
+              nearbyFood: [
+                { name: "Yaqin Somsaxona", category: "somsaxona", label: "Somsaxona", lat: sLat + 0.0007, lng: sLng + 0.0009, note: "Issiq somsa va choy" },
+                { name: "Yaqin Choyxona", category: "choyxona", label: "Choyxona", lat: sLat - 0.0006, lng: sLng - 0.0008, note: "Choy va ovqatlanish" }
+              ]
             };
           })
           .filter(Boolean)
@@ -606,9 +816,9 @@
 
         if (imported.length > 0) {
           const otherRegions = state.stations.filter((s) => s.regionId !== reg.id);
-          const existingLocal = state.stations.filter((s) => s.regionId === reg.id && typeof s.id === "number");
+          const existingLocal = state.stations.filter((s) => s.regionId === reg.id && !String(s.id).startsWith("osm_"));
           state.stations = [...otherRegions, ...existingLocal, ...imported];
-          state.selectedStationId = existingLocal[0]?.id || imported[0].id;
+          state.selectedStationId = String(existingLocal[0]?.id || imported[0].id);
           saveState();
           renderAll();
           alert(`${reg.name} uchun ${imported.length} ta OpenStreetMap nuqtasi qo‘shildi!`);
@@ -616,7 +826,6 @@
           alert("Ushbu radiusda yangi OSM nuqtalari topilmadi, mavjud baza ko‘rsatilmoqda.");
         }
       } catch (err) {
-        console.error("Overpass API xatosi:", err);
         alert("OpenStreetMap vaqtincha javob bermadi. Lokal bazadagi shaxobchalar ishlayapti.");
       }
     }
@@ -641,17 +850,21 @@
 
     function renderCounts() {
       const regStations = getRegionStations();
-      document.getElementById("count-all").textContent = regStations.length;
-      document.getElementById("count-metan").textContent = regStations.filter((s) => s.type === "metan").length;
-      document.getElementById("count-propan").textContent = regStations.filter((s) => s.type === "propan").length;
-      document.getElementById("count-benzin").textContent = regStations.filter((s) => s.type === "benzin").length;
-      document.getElementById("count-ev").textContent = regStations.filter((s) => s.type === "ev").length;
-      document.getElementById("active-stations-count").textContent = regStations.length;
-      document.getElementById("user-points").textContent = state.points;
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(val);
+      };
+      setText("count-all", regStations.length);
+      setText("count-metan", regStations.filter((s) => s.type === "metan").length);
+      setText("count-propan", regStations.filter((s) => s.type === "propan").length);
+      setText("count-benzin", regStations.filter((s) => s.type === "benzin").length);
+      setText("count-ev", regStations.filter((s) => s.type === "ev").length);
+      setText("active-stations-count", regStations.length);
+      setText("user-points", state.points);
 
       const reg = getCurrentRegion();
-      document.getElementById("region-summary").textContent = `${reg.name} • ${regStations.length} ta shaxobcha`;
-      document.getElementById("map-heading").textContent = `${reg.name} Xaritasi (${regStations.length} ta shaxobcha)`;
+      setText("region-summary", `${reg.name} • ${regStations.length} ta shaxobcha`);
+      setText("map-heading", `${reg.name} Xaritasi (${regStations.length} ta shaxobcha)`);
     }
 
     function renderTopCards(filtered) {
@@ -659,60 +872,71 @@
       const queueEl = document.getElementById("virtual-queue-card");
       const best = filtered[0];
 
-      if (best) {
-        bestEl.innerHTML = `
-          <div>
-            <p class="text-xs text-emerald-400 font-semibold">Eng Yaqin va Bo‘sh • ${best.type.toUpperCase()}</p>
-            <h3 class="text-lg font-bold text-white mt-0.5">${best.name}</h3>
-            <p class="text-xs text-slate-300 mt-1">
-              Yo‘l: <strong>${best.driveMin} daq</strong> (${best.distKm} km) + Navbat: <strong>${best.waitMin} daq</strong> = Jami <strong>${best.totalMin} daqiqa</strong>
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="qaniKettik('${best.id}', 'google')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5">
-              <i class="fa-solid fa-diamond-turn-right"></i>
-              <span>Qani kettik</span>
-            </button>
-            <button type="button" onclick="takeQueue('${best.id}')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">
-              Navbat olish
-            </button>
-          </div>
-        `;
-      } else {
-        bestEl.innerHTML = `<p class="text-sm text-slate-400">Tanlangan filtr bo‘yicha shaxobcha topilmadi.</p>`;
+      if (bestEl) {
+        if (best) {
+          const topFood = getStationFoodItems(best)[0];
+          const foodInfoHtml = topFood
+            ? `<p class="text-xs text-amber-300 mt-1.5">${topFood.side.arrow} Yonida <strong>${topFood.name}</strong> (${topFood.label}) — <strong>${topFood.side.text}</strong>, <strong>${topFood.meters} m</strong></p>`
+            : "";
+
+          bestEl.innerHTML = `
+            <div>
+              <p class="text-xs text-emerald-400 font-semibold">Eng Yaqin va Bo‘sh • ${best.type.toUpperCase()}</p>
+              <h3 class="text-lg font-bold text-white mt-0.5">${best.name}</h3>
+              <p class="text-xs text-slate-300 mt-1">
+                Yo‘l: <strong>${best.driveMin} daq</strong> (${best.distKm} km) + Navbat: <strong>${best.waitMin} daq</strong> = Jami <strong>${best.totalMin} daqiqa</strong>
+              </p>
+              ${foodInfoHtml}
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="qaniKettik('${best.id}', 'google')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5">
+                <i class="fa-solid fa-diamond-turn-right"></i>
+                <span>Qani kettik</span>
+              </button>
+              <button type="button" onclick="takeQueue('${best.id}')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">
+                Navbat olish
+              </button>
+            </div>
+          `;
+        } else {
+          bestEl.innerHTML = `<p class="text-sm text-slate-400">Tanlangan filtr bo‘yicha shaxobcha topilmadi.</p>`;
+        }
       }
 
-      if (state.virtualQueue) {
-        const q = state.virtualQueue;
-        queueEl.innerHTML = `
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-emerald-400">Raqam #${q.ticket}</span>
-              <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Virtual Navbat Faol</span>
+      if (queueEl) {
+        if (state.virtualQueue) {
+          const q = state.virtualQueue;
+          queueEl.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-emerald-400">Raqam #${q.ticket}</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Virtual Navbat Faol</span>
+              </div>
+              <h3 class="text-base font-bold text-white mt-1">${q.stationName}</h3>
+              <p class="text-xs text-slate-300 mt-1">
+                Sizdan oldin: <strong>${q.carsAhead} ta mashina</strong> • Taxminiy kirish vaqti: <strong>${q.eta}</strong>
+              </p>
             </div>
-            <h3 class="text-base font-bold text-white mt-1">${q.stationName}</h3>
-            <p class="text-xs text-slate-300 mt-1">
-              Sizdan oldin: <strong>${q.carsAhead} ta mashina</strong> • Taxminiy kirish vaqti: <strong>${q.eta}</strong>
-            </p>
-          </div>
-          <div class="flex gap-2">
-            <button type="button" onclick="advanceQueue()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-white font-semibold">Siljitish (Demo)</button>
-            <button type="button" onclick="cancelQueue()" class="px-3 py-1.5 rounded-xl bg-rose-950/70 hover:bg-rose-900 text-xs text-rose-200 font-semibold">Bekor qilish</button>
-          </div>
-        `;
-      } else {
-        queueEl.innerHTML = `
-          <div>
-            <span class="text-xs text-slate-400 font-medium">Virtual Navbat</span>
-            <h3 class="text-base font-bold text-white mt-1">Hozircha faol navbat yo‘q</h3>
-            <p class="text-xs text-slate-400 mt-1">Istalgan zapravkadan «Navbat olish» tugmasini bosib raqam oling.</p>
-          </div>
-        `;
+            <div class="flex gap-2">
+              <button type="button" onclick="advanceQueue()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-white font-semibold">Siljitish (Demo)</button>
+              <button type="button" onclick="cancelQueue()" class="px-3 py-1.5 rounded-xl bg-rose-950/70 hover:bg-rose-900 text-xs text-rose-200 font-semibold">Bekor qilish</button>
+            </div>
+          `;
+        } else {
+          queueEl.innerHTML = `
+            <div>
+              <span class="text-xs text-slate-400 font-medium">Virtual Navbat</span>
+              <h3 class="text-base font-bold text-white mt-1">Hozircha faol navbat yo‘q</h3>
+              <p class="text-xs text-slate-400 mt-1">Istalgan zapravkadan «Navbat olish» tugmasini bosib raqam oling.</p>
+            </div>
+          `;
+        }
       }
     }
 
     function renderSelectedPanel() {
       const panel = document.getElementById("selected-station-panel");
+      if (!panel) return;
       const st = getSelectedStation();
       if (!st) {
         panel.innerHTML = `<p class="text-sm text-slate-400">Zapravka tanlanmagan.</p>`;
@@ -720,6 +944,22 @@
       }
       const origin = getOriginCoords();
       const distKm = haversineKm(origin.lat, origin.lng, st.lat, st.lng).toFixed(1);
+      const foods = getStationFoodItems(st);
+
+      const foodMiniHtml = foods
+        .slice(0, 2)
+        .map(
+          (f) => `
+            <div class="flex items-center justify-between text-xs bg-slate-950/70 px-2.5 py-2 rounded-lg border border-slate-800/90">
+              <div>
+                <span class="text-amber-300 font-semibold">${f.side.arrow} ${f.name}</span>
+                <span class="text-slate-400">(${f.label})</span>
+              </div>
+              <span class="text-white font-bold">${f.side.text} • ${f.meters} m</span>
+            </div>
+          `
+        )
+        .join("");
 
       panel.innerHTML = `
         <div class="space-y-3">
@@ -734,6 +974,11 @@
             <div><span class="text-slate-400">Kutish:</span> <strong class="text-white">~${st.waitMin} daq</strong></div>
             <div><span class="text-slate-400">Masofa:</span> <strong class="text-white">${distKm} km</strong></div>
             <div><span class="text-slate-400">Yangilandi:</span> <strong class="text-slate-300">${st.updatedAgo}</strong></div>
+          </div>
+
+          <div class="space-y-1.5">
+            <p class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">Yonidagi ovqatlanish</p>
+            ${foodMiniHtml}
           </div>
         </div>
 
@@ -752,6 +997,7 @@
 
     function renderStationsList(filtered) {
       const listEl = document.getElementById("stations-list");
+      if (!listEl) return;
       const selected = getSelectedStation();
 
       if (!filtered.length) {
@@ -762,6 +1008,12 @@
       listEl.innerHTML = filtered
         .map((st) => {
           const isSelected = selected && String(selected.id) === String(st.id);
+          const foods = getStationFoodItems(st);
+          const foodSummary = foods
+            .slice(0, 2)
+            .map((f) => `${f.side.arrow} ${f.label}: ${f.side.text}, ${f.meters} m`)
+            .join(" • ");
+
           return `
             <div onclick="selectStation('${st.id}', true)" class="cursor-pointer rounded-xl p-4 border transition ${
               isSelected
@@ -776,6 +1028,9 @@
                 ${statusBadge(st.status)}
               </div>
               <p class="text-xs text-slate-400 mt-1">${st.address}</p>
+              <p class="text-[11px] text-amber-300 mt-2 bg-amber-500/10 border border-amber-500/20 rounded-lg px-2.5 py-1.5">
+                ${foodSummary}
+              </p>
               <div class="flex items-center justify-between text-xs text-slate-300 mt-3 pt-2 border-t border-slate-800/80">
                 <span>Navbat: <strong>${st.cars}</strong> (~${st.waitMin}m)</span>
                 <span><strong>${st.distKm} km</strong></span>
@@ -795,6 +1050,57 @@
         .join("");
     }
 
+    function renderNearbyFood() {
+      const listEl = document.getElementById("nearby-food-list");
+      const headingEl = document.getElementById("food-heading");
+      if (!listEl) return;
+
+      const st = getSelectedStation();
+      if (!st) {
+        listEl.innerHTML = `<p class="text-sm text-slate-400">Zapravka tanlanmagan.</p>`;
+        return;
+      }
+
+      if (headingEl) {
+        headingEl.textContent = `«${st.name}» yonidagi ovqatlanish nuqtalari`;
+      }
+
+      const allFoods = getStationFoodItems(st);
+      const filteredFoods =
+        state.foodFilter === "all"
+          ? allFoods
+          : allFoods.filter((item) => item.category === state.foodFilter);
+
+      if (!filteredFoods.length) {
+        listEl.innerHTML = `<div class="col-span-full text-sm text-slate-400 py-4">Ushbu zapravka yonida tanlangan turdagi ovqatlanish nuqtasi topilmadi.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filteredFoods
+        .map((item, idx) => `
+          <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-4 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-amber-400">${item.label}</span>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold">
+                  ${item.side.arrow} ${item.side.text} • ${item.meters} m
+                </span>
+              </div>
+              <h4 class="text-base font-bold text-white mt-1">${item.name}</h4>
+              <p class="text-xs text-slate-400 mt-1">${item.note}</p>
+              <p class="text-xs text-slate-300 mt-2">
+                Piyoda: <strong>~${item.walkMin} daqiqa</strong> (${item.meters} metr)
+              </p>
+            </div>
+            <button type="button" onclick="openFoodInMap('${st.id}', ${idx}, 'google')" class="w-full py-2 px-3 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+              <i class="fa-solid fa-walking"></i>
+              <span>${item.meters} m yurib borish (Xarita)</span>
+            </button>
+          </div>
+        `)
+        .join("");
+    }
+
     function renderOperatorSelect() {
       const sel = document.getElementById("op-station-select");
       if (!sel) return;
@@ -803,48 +1109,68 @@
     }
 
     function renderMap(filtered) {
-      if (!mapInstance) {
-        const reg = getCurrentRegion();
-        mapInstance = L.map("map").setView([reg.lat, reg.lng], 13);
-        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          attribution: "&copy; OpenStreetMap"
-        }).addTo(mapInstance);
-        markersLayer = L.layerGroup().addTo(mapInstance);
-      }
+      if (typeof L === "undefined") return;
+      try {
+        if (!mapInstance) {
+          const reg = getCurrentRegion();
+          mapInstance = L.map("map").setView([reg.lat, reg.lng], 13);
+          L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution: "&copy; OpenStreetMap"
+          }).addTo(mapInstance);
+          markersLayer = L.layerGroup().addTo(mapInstance);
+        }
 
-      markersLayer.clearLayers();
-      filtered.forEach((st) => {
-        const marker = L.marker([st.lat, st.lng]).addTo(markersLayer);
-        marker.bindPopup(`
-          <div style="color:#0f172a;min-width:170px;">
-            <strong>${st.name}</strong><br/>
-            <small>${st.address}</small><br/>
-            <span>Navbat: <b>${st.cars}</b> (~${st.waitMin} daq)</span><br/>
-            <button onclick="window.qaniKettik('${st.id}', 'google')" style="margin-top:6px;padding:5px 10px;background:#059669;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600;width:100%;">
-              Qani kettik
-            </button>
-          </div>
-        `);
-        marker.on("click", () => {
-          state.selectedStationId = st.id;
-          saveState();
-          renderSelectedPanel();
-          renderStationsList(filtered);
+        markersLayer.clearLayers();
+        filtered.forEach((st) => {
+          const lat = Number(st.lat);
+          const lng = Number(st.lng);
+          if (Number.isNaN(lat) || Number.isNaN(lng)) return;
+
+          const foodHint = getStationFoodItems(st)
+            .slice(0, 1)
+            .map((f) => `<div style="margin-top:4px;font-size:11px;color:#b45309;">${f.side.arrow} ${f.name}: <b>${f.side.text}</b>, <b>${f.meters} m</b></div>`)
+            .join("");
+
+          const marker = L.marker([lat, lng]).addTo(markersLayer);
+          marker.bindPopup(`
+            <div style="color:#0f172a;min-width:185px;">
+              <strong>${st.name}</strong><br/>
+              <small>${st.address}</small><br/>
+              <span>Navbat: <b>${st.cars}</b> (~${st.waitMin} daq)</span>
+              ${foodHint}
+              <button onclick="window.qaniKettik('${st.id}', 'google')" style="margin-top:6px;padding:5px 10px;background:#059669;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600;width:100%;">
+                Qani kettik
+              </button>
+            </div>
+          `);
+          marker.on("click", () => {
+            state.selectedStationId = String(st.id);
+            saveState();
+            renderSelectedPanel();
+            renderStationsList(filtered);
+            renderNearbyFood();
+          });
         });
-      });
+      } catch (e) {}
     }
 
     function updateCalculator() {
       const stations = Number(document.getElementById("calc-stations")?.value || 50);
       const pro = Number(document.getElementById("calc-pro")?.value || 2000);
-      document.getElementById("calc-stations-val").textContent = stations.toLocaleString("ru-RU");
-      document.getElementById("calc-pro-val").textContent = pro.toLocaleString("ru-RU");
-      const profit = stations * 300000 + pro * 20000;
-      document.getElementById("calc-profit").textContent = `${profit.toLocaleString("ru-RU")} so‘m`;
+      const sVal = document.getElementById("calc-stations-val");
+      const pVal = document.getElementById("calc-pro-val");
+      const profitEl = document.getElementById("calc-profit");
+
+      if (sVal) sVal.textContent = stations.toLocaleString("ru-RU");
+      if (pVal) pVal.textContent = pro.toLocaleString("ru-RU");
+      if (profitEl) {
+        const profit = stations * 300000 + pro * 20000;
+        profitEl.textContent = `${profit.toLocaleString("ru-RU")} so‘m`;
+      }
     }
 
     function copyPitchText() {
-      const text = "Yoqilg‘iRadar — O‘zbekistondagi metan, propan, benzin va EV zaryadlash shaxobchalaridagi jonli navbat va eng tez yo‘nalish radari.";
+      const text = "Yoqilg‘iRadar — O‘zbekistondagi metan, propan, benzin va EV zaryadlash shaxobchalaridagi jonli navbat, eng tez yo‘nalish va yaqin ovqatlanish radari.";
       navigator.clipboard?.writeText(text);
       alert("Taqdimot matni nusxalandi!");
     }
@@ -856,16 +1182,35 @@
       renderTopCards(filtered);
       renderSelectedPanel();
       renderStationsList(filtered);
+      renderNearbyFood();
       renderOperatorSelect();
       renderMap(filtered);
       updateCalculator();
     }
 
     window.qaniKettik = qaniKettik;
-    document.addEventListener("DOMContentLoaded", () => {
-      setFuelFilter(state.fuelFilter);
+
+    function initApp() {
+      document.querySelectorAll(".fuel-btn").forEach((btn) => {
+        const active = btn.dataset.fuel === state.fuelFilter;
+        btn.className = active
+          ? "fuel-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white"
+          : "fuel-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700";
+      });
+      document.querySelectorAll(".food-btn").forEach((btn) => {
+        const active = btn.dataset.food === state.foodFilter;
+        btn.className = active
+          ? "food-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-600 text-white"
+          : "food-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700";
+      });
       renderAll();
-    });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
